@@ -285,6 +285,19 @@ a
       margin-left: auto; background: rgba(255,255,255,0.2); border: none;
       color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px;
     }
+    .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 14px;
+}
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
   </style>
 </head>
 <body>
@@ -409,7 +422,7 @@ a
       <div class="bottom-nav">
         <div class="nav-item"><div>◎</div>Pembaruan</div>
         <div class="nav-item" onclick="goToScreen('screen-call')"><div>📞</div>Panggilan</div>
-        <div class="nav-item"><div>📷</div>Galeri</div>
+        <<div class="nav-item" onclick="goToScreen('screen-gallery')"><div>📷</div>Galeri</div>2
         <div class="nav-item active"><div>💬</div>Chat</div>
         <div class="nav-item"><div>🎁</div>Hadiah</div>
       </div>
@@ -492,6 +505,22 @@ a
         </div>
       </div>
     </section>
+<!-- LAYAR 5: GALERI FOTO -->
+<section id="screen-gallery" class="screen">
+  <div class="room-header">
+    <div class="back-btn" onclick="goToScreen('screen-chatlist')">‹</div>
+    <div>
+      <div class="room-name">Galeri Foto</div>
+      <div class="room-status">Flash &amp; Panda</div>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <img src="galeri1.jpg" alt="Foto 1">
+    <img src="galeri2.jpg" alt="Foto 2">
+    <img src="galeri3.jpg" alt="Foto 3">
+    <img src="galeri4.jpg" alt="Foto 4">
+  </div>
+</section>
 
   </div>
 
