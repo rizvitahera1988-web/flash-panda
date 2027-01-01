@@ -1,4 +1,3 @@
-# flash-panda
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,7 +8,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background-color: #111; display: flex; justify-content: center; align-items: center; min-height: 100vh; width: 100%; overflow: hidden; }
-a
+
     /* Container seukuran layar HP */
     .phone-frame {
       position: relative;
@@ -208,7 +207,7 @@ a
       display: flex; justify-content: space-around; border-top: 1px solid #eee;
       padding: 10px 4px 14px; font-size: 11px; color: #54656f; background: #fff;
     }
-    .nav-item { text-align: center; }
+    .nav-item { text-align: center; cursor: pointer; }
     .nav-item.active { color: #0d6247; font-weight: 700; }
 
     /* ==================== LAYAR 4: RUANG CHAT (ISI UNDANGAN) ==================== */
@@ -285,24 +284,30 @@ a
       margin-left: auto; background: rgba(255,255,255,0.2); border: none;
       color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px;
     }
+
+    /* Galeri */
+    #screen-gallery {
+      background: #efeae2;
+      display: flex;
+      flex-direction: column;
+    }
     .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding: 14px;
-}
-.gallery-grid img {
-  width: 100%;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 14px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
   </style>
 </head>
 <body>
 
-  <!-- File Musik Latar (Upload file musik.mp3 di folder yang sama di GitHub) -->
   <audio id="bg-music" loop>
     <source src="musik.mp3" type="audio/mpeg">
   </audio>
@@ -422,7 +427,7 @@ a
       <div class="bottom-nav">
         <div class="nav-item"><div>◎</div>Pembaruan</div>
         <div class="nav-item" onclick="goToScreen('screen-call')"><div>📞</div>Panggilan</div>
-        <<div class="nav-item" onclick="goToScreen('screen-gallery')"><div>📷</div>Galeri</div>2
+        <div class="nav-item" onclick="goToScreen('screen-gallery')"><div>📷</div>Galeri</div>
         <div class="nav-item active"><div>💬</div>Chat</div>
         <div class="nav-item"><div>🎁</div>Hadiah</div>
       </div>
@@ -446,7 +451,6 @@ a
         </div>
         <div class="date-chip">Hari ini</div>
 
-        <!-- Gelembung Pembuka -->
         <div class="bubble">
           <div class="bubble-arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
           <div class="bubble-title">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
@@ -455,14 +459,12 @@ a
           <div class="bubble-ref">QS. AR-RUM: 21</div>
         </div>
 
-        <!-- Gelembung Lokasi -->
         <div class="bubble">
           <div class="bubble-title">Lokasi Acara</div>
           <p>Jl. Melon 3</p>
           <a class="btn-outline" href="https://maps.google.com" target="_blank">📍 Lihat lokasi</a>
         </div>
 
-        <!-- Gelembung Countdown -->
         <div class="bubble">
           <div class="countdown-label">MENUJU HARI BAHAGIA</div>
           <div class="countdown-date">Sabtu, 20 Mei 2027</div>
@@ -475,7 +477,6 @@ a
           <a class="btn-solid" href="#" onclick="alert('Silakan tambahkan ke kalender HP Anda!')">📅 Simpan tanggal</a>
         </div>
 
-        <!-- Gelembung Susunan Acara -->
         <div class="bubble">
           <div class="bubble-title">Susunan Acara</div>
           <div class="timeline-item">
@@ -496,7 +497,6 @@ a
           </div>
         </div>
 
-        <!-- Gelembung Amplop Digital -->
         <div class="bubble">
           <div class="bubble-title">Tanda Kasih</div>
           <p>Bank BCA a.n. Flash Mutiara</p>
@@ -505,27 +505,27 @@ a
         </div>
       </div>
     </section>
-<!-- LAYAR 5: GALERI FOTO -->
-<section id="screen-gallery" class="screen">
-  <div class="room-header">
-    <div class="back-btn" onclick="goToScreen('screen-chatlist')">‹</div>
-    <div>
-      <div class="room-name">Galeri Foto</div>
-      <div class="room-status">Flash &amp; Panda</div>
-    </div>
-  </div>
-  <div class="gallery-grid">
-    <img src="galeri1.jpg" alt="Foto 1">
-    <img src="galeri2.jpg" alt="Foto 2">
-    <img src="galeri3.jpg" alt="Foto 3">
-    <img src="galeri4.jpg" alt="Foto 4">
-  </div>
-</section>
+
+    <!-- LAYAR 5: GALERI FOTO -->
+    <section id="screen-gallery" class="screen">
+      <div class="room-header">
+        <div class="back-btn" onclick="goToScreen('screen-chatlist')">‹</div>
+        <div>
+          <div class="room-name">Galeri Foto</div>
+          <div class="room-status">Flash &amp; Panda</div>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <img src="galeri1.jpg" alt="Foto 1">
+        <img src="galeri2.jpg" alt="Foto 2">
+        <img src="galeri3.jpg" alt="Foto 3">
+        <img src="galeri4.jpg" alt="Foto 4">
+      </div>
+    </section>
 
   </div>
 
   <script>
-    // 1. Ambil Nama Tamu Otomatis dari ?to=Nama+Tamu
     const params = new URLSearchParams(window.location.search);
     const guest = params.get('to');
     if (guest) {
@@ -534,7 +534,6 @@ a
       document.getElementById('guest-name-room').textContent = guest;
     }
 
-    // 2. Jam & Tanggal Otomatis di Lockscreen
     function updateClock() {
       const now = new Date();
       const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
@@ -549,7 +548,6 @@ a
     updateClock();
     setInterval(updateClock, 30000);
 
-    // 3. Pindah Layar
     function goToScreen(targetId) {
       document.querySelectorAll('.screen').forEach(s => {
         s.classList.remove('active');
@@ -557,7 +555,6 @@ a
       document.getElementById(targetId).classList.add('active');
     }
 
-    // 4. Musik Latar
     const music = document.getElementById('bg-music');
     let isPlaying = false;
     function playMusic() {
@@ -573,7 +570,6 @@ a
       }
     }
 
-    // 5. Hitung Mundur (Ubah tanggal di bawah sesuai hari H klien)
     const targetDate = new Date("May 20, 2027 08:00:00").getTime();
     setInterval(() => {
       const now = new Date().getTime();
@@ -584,7 +580,6 @@ a
       document.getElementById('cd-secs').textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
     }, 1000);
 
-    // 6. Salin Rekening
     function copyRek(text) {
       navigator.clipboard.writeText(text).then(() => {
         alert('Nomor rekening berhasil disalin: ' + text);
